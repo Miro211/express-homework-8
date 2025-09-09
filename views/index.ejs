@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>
+    <%= title %>
+  </title>
+  <link rel='stylesheet' href='/stylesheets/style.css' />
+</head>
+
+<body>
+  <h1>
+    <%= title %> : <%= count %>
+  </h1>
+  <form action='/add-user' method="post">
+    <input name="name" placeholder="name" type="text">
+    <input name="lastname" placeholder="lastname" type="text">
+    <input name="email" placeholder="email" type="email">
+    <input name="age" placeholder="age" type="number">
+    <input name="address" placeholder="address" type="text">
+    <button>Add</button>
+  </form>
+  <ul>
+    <%users.forEach((user)=> { %>
+      <li>
+        <a href="/<%=user._id%>">
+          <%=user.name %>
+        </a>
+        <button id="<%=user._id%>">Delete</button>
+      </li>
+      <% }) %>
+  </ul>
+</body>
+<script src="/javascripts/index.js"></script>
+</html>

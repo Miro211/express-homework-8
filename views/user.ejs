@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <div>
+    <input type="text" name="" id="inp">
+    <button id="btn">Edit</button>
+    </div>
+    <div>
+        <h2 id="name"><%=user.name %></h2>
+    </div>
+    <script>
+        const btn = document.getElementById('btn')
+        const inp = document.getElementById('inp')
+        const name = document.getElementById('name')
+        btn.addEventListener("click", () => {
+            name.textContent = inp.value
+        })
+    </script>
+  </body>
+</html>
